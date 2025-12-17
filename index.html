@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Fit - Your Fitness Journey Starts Here</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand logo-animate" href="#">
+                <i class="fas fa-dumbbell"></i> Click Fit
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#programs">Programs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#trainers">Trainers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn-join" href="#join">Join Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="hero-content fade-in-up">
+                        <h1 class="display-3 fw-bold text-white mb-4">
+                            Transform Your <span class="text-gradient">Body</span>
+                        </h1>
+                        <p class="lead text-white mb-4">
+                            Join Click Fit and start your journey to a healthier, stronger you. Expert trainers, modern equipment, and a community that supports your goals.
+                        </p>
+                        <div class="d-flex gap-3">
+                            <a href="#join" class="btn btn-primary btn-lg pulse-btn">Get Started</a>
+                            <a href="#programs" class="btn btn-outline-light btn-lg">Our Programs</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-stats">
+                        <div class="stat-card floating">
+                            <i class="fas fa-users"></i>
+                            <h3 class="counter" data-target="5000">0</h3>
+                            <p>Active Members</p>
+                        </div>
+                        <div class="stat-card floating" style="animation-delay: 0.2s">
+                            <i class="fas fa-dumbbell"></i>
+                            <h3 class="counter" data-target="50">0</h3>
+                            <p>Workout Programs</p>
+                        </div>
+                        <div class="stat-card floating" style="animation-delay: 0.4s">
+                            <i class="fas fa-award"></i>
+                            <h3 class="counter" data-target="15">0</h3>
+                            <p>Expert Trainers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Fun Fact Section (Numbers API) -->
+    <section class="fun-fact-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="fun-fact-card slide-in">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-calendar-day fa-3x text-primary me-4"></i>
+                            <div>
+                                <h4 class="mb-2">Did You Know?</h4>
+                                <p id="fun-fact-text" class="mb-0">Loading interesting fact...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="programs-section py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="display-4 fw-bold">Our Programs</h2>
+                <p class="lead text-muted">Choose the perfect program for your fitness goals</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="program-card hover-lift">
+                        <div class="program-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h3>Cardio Blast</h3>
+                        <p>High-intensity cardio workouts to boost your endurance and burn calories effectively.</p>
+                        <a href="#join" class="btn btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="program-card hover-lift" style="animation-delay: 0.1s">
+                        <div class="program-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3>Strength Training</h3>
+                        <p>Build muscle, increase strength, and transform your physique with guided resistance training.</p>
+                        <a href="#join" class="btn btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="program-card hover-lift" style="animation-delay: 0.2s">
+                        <div class="program-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h3>Yoga & Flexibility</h3>
+                        <p>Improve flexibility, balance, and mental clarity through guided yoga sessions.</p>
+                        <a href="#join" class="btn btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Upload Section -->
+    <section id="gallery" class="upload-section py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="display-4 fw-bold">Share Your Progress</h2>
+                <p class="lead text-muted">Upload your transformation photos and inspire others</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div id="drop-area" class="drop-area">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt fa-4x mb-3"></i>
+                            <h4>Drag & Drop Your Images</h4>
+                            <p class="text-muted">or click to browse</p>
+                            <input type="file" id="fileInput" accept="image/*" multiple hidden>
+                            <button class="btn btn-primary mt-3" onclick="document.getElementById('fileInput').click()">
+                                <i class="fas fa-folder-open me-2"></i>Select Files
+                            </button>
+                        </div>
+                        <div id="preview-area" class="preview-area mt-4"></div>
+                        <div id="upload-status" class="upload-status mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainers" class="trainers-section py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="display-4 fw-bold">Meet Our Trainers</h2>
+                <p class="lead text-muted">Expert professionals dedicated to your success</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="trainer-card scale-on-hover">
+                        <div class="trainer-image">
+                            <div class="trainer-placeholder">
+                                <i class="fas fa-user-tie fa-5x"></i>
+                            </div>
+                        </div>
+                        <div class="trainer-info">
+                            <h4>Mike Johnson</h4>
+                            <p class="text-primary">Strength Coach</p>
+                            <p>10+ years of experience in bodybuilding and strength training.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="trainer-card scale-on-hover" style="animation-delay: 0.1s">
+                        <div class="trainer-image">
+                            <div class="trainer-placeholder">
+                                <i class="fas fa-user-tie fa-5x"></i>
+                            </div>
+                        </div>
+                        <div class="trainer-info">
+                            <h4>Sarah Williams</h4>
+                            <p class="text-primary">Yoga Instructor</p>
+                            <p>Certified yoga instructor specializing in flexibility and mindfulness.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="trainer-card scale-on-hover" style="animation-delay: 0.2s">
+                        <div class="trainer-image">
+                            <div class="trainer-placeholder">
+                                <i class="fas fa-user-tie fa-5x"></i>
+                            </div>
+                        </div>
+                        <div class="trainer-info">
+                            <h4>David Chen</h4>
+                            <p class="text-primary">Cardio Specialist</p>
+                            <p>Marathon runner and cardio conditioning expert.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="cta-card text-center">
+                        <h2 class="display-5 fw-bold text-white mb-4">Ready to Start Your Fitness Journey?</h2>
+                        <p class="lead text-white mb-4">Join thousands of members achieving their fitness goals with Click Fit</p>
+                        <a href="#join" class="btn btn-light btn-lg pulse-btn">Join Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-dumbbell"></i> Click Fit</h5>
+                    <p class="text-muted">Your journey to fitness excellence starts here.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p class="text-white mt-3">&copy; 2025 Click Fit. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - Numbers API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #ff6b35;
+        }
+        .output {
+            background: #1a1a2e;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 20px 0;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        button {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #e55a25;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Numbers API Test</h1>
+        <p>This page tests the API call to <code>http://numbersapi.com/1/30/date?json</code></p>
+
+        <button onclick="testAPI()">Load API Data</button>
+
+        <div id="status"></div>
+
+        <h3>Console Output:</h3>
+        <div class="output" id="output">Click the button to load data...</div>
+
+        <h3>Displayed Fact:</h3>
+        <div class="output" id="fact" style="color: white;">Waiting for data...</div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+    <script>
+        function log(message) {
+            const output = document.getElementById('output');
+            output.innerHTML += message + '\n';
+            console.log(message);
+        }
+
+        function testAPI() {
+            document.getElementById('output').innerHTML = '';
+            document.getElementById('status').innerHTML = '';
+            document.getElementById('fact').innerHTML = 'Loading...';
+
+            log('='.repeat(50));
+            log('Starting API Call...');
+            log('URL: http://numbersapi.com/1/30/date?json');
+            log('='.repeat(50));
+
+            $.ajax({
+                url: 'http://numbersapi.com/1/30/date?json',
+                method: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    log('\n✅ SUCCESS! API Response Received\n');
+                    log('='.repeat(50));
+                    log('FULL DATA OBJECT:');
+                    log(JSON.stringify(data, null, 2));
+                    log('='.repeat(50));
+                    log('Individual Properties:');
+                    log('Text: ' + data.text);
+                    log('Found: ' + data.found);
+                    log('Type: ' + data.type);
+                    log('Date: ' + data.date);
+                    log('Year: ' + data.year);
+                    log('Number: ' + data.number);
+                    log('='.repeat(50));
+
+                    document.getElementById('status').className = 'status success';
+                    document.getElementById('status').innerHTML = '✅ API Call Successful!';
+                    document.getElementById('fact').innerHTML = data.text;
+                },
+                error: function(xhr, status, error) {
+                    log('\n❌ ERROR! API Call Failed\n');
+                    log('='.repeat(50));
+                    log('Status: ' + status);
+                    log('Error: ' + error);
+                    log('XHR Status: ' + xhr.status);
+                    log('XHR Response: ' + xhr.responseText);
+                    log('='.repeat(50));
+
+                    document.getElementById('status').className = 'status error';
+                    document.getElementById('status').innerHTML = '❌ API Call Failed: ' + error;
+                    document.getElementById('fact').innerHTML = 'Error loading data';
+
+                    // Check browser console
+                    console.error('Full Error Details:', xhr, status, error);
+                }
+            });
+        }
+
+        // Auto-load on page load
+        window.onload = function() {
+            log('Page loaded. Click the button to test the API.\n');
+            log('Also check your browser console (F12) for additional output.\n');
+        };
+    </script>
+</body>
+</html>
